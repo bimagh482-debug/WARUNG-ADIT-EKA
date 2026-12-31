@@ -300,7 +300,7 @@ D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>off=s.val()||0);
 D.onValue(D.ref(db,'.info/connected'),s=>{if(s.val()){D.onDisconnect(R('warung/'+id)).remove();D.onDisconnect(R('penonton/'+id)).remove();if(nonton)masuk(nonton)}});
 D.onValue(R('warung'),s=>{semua=s.val()||{};if(nonton)tampil()},gagal);
 D.onValue(R('penonton/'+id),s=>{const n=Object.keys(s.val()||{}).length;if(!nonton){mata.style.display=n?'block':'none';mata.textContent='👁️ '+n}},gagal);
-const sudah=new Set();D.onValue(R('hadiah/'+id),s=>s.forEach(c=>{if(sudah.has(c.key))return;sudah.add(c.key);const n=+c.val()||0;S.money+=n;say('🎁 Hadiah dari admin: '+rp(n));save();D.remove(c.ref).catch(gagal)}),gagal);
+const sudah=new Set();D.onValue(R('hadiah/'+id),s=>s.forEach(c=>{if(sudah.has(c.key))return;sudah.add(c.key);const v=c.val();if(v&&typeof v=='object'){const i=v.barang|0,n=Math.max(0,Math.min(50,v.jumlah|0));if(!P[i]||!n)return;S.rak[i]=Math.min(999,S.rak[i]+n);drawGoods();say('🎁 Admin mengirim '+n+' '+P[i][0])}else{const n=+v||0;S.money+=n;say('🎁 Hadiah dari admin: '+rp(n))}hud();save();D.remove(c.ref).catch(gagal)}),gagal);
 const xz=o=>[+o.position.x.toFixed(1),+o.position.z.toFixed(1)];
 setInterval(()=>{if(nonton||!V.nama||document.getElementById('menu'))return;D.set(R('warung/'+id),{nama:V.nama,t:D.serverTimestamp(),uang:S.money,lv:S.lv,min:S.min|0,cuaca:weather,up:S.up,rak:S.rak,a:xz(adit),e:xz(eka),c:custs.slice(0,8).map(xz)}).catch(gagal)},500);
 function gerak(o,p){if(!p)return;const x=+p[0]||0,z=+p[1]||0,dx=x-o.position.x,dz=z-o.position.z;if(Math.hypot(dx,dz)>.1){o.rotation.y=Math.atan2(dx,dz);anim(o,1,.2)}else anim(o,0,.2);o.position.x=x;o.position.z=z}
